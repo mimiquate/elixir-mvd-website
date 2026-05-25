@@ -15,7 +15,11 @@ module.exports = {
     extend: {
       colors: {
         brand: "#FD4F00",
-      }
+      },
+      fontFamily: {
+        'anton': ['Anton', 'sans-serif'],
+        'dm-sans': ['DM Sans', 'sans-serif'],
+      },
     },
   },
   plugins: [

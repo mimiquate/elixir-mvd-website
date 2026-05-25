@@ -10,8 +10,10 @@ defmodule ElixirMvdWebsite.Application do
     children = [
       ElixirMvdWebsiteWeb.Telemetry,
       ElixirMvdWebsite.Repo,
-      {DNSCluster, query: Application.get_env(:elixir_mvd_website, :dns_cluster_query) || :ignore},
+      {DNSCluster,
+       query: Application.get_env(:elixir_mvd_website, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: ElixirMvdWebsite.PubSub},
+      ElixirMvdWebsite.Cache,
       # Start the Finch HTTP client for sending emails
       {Finch, name: ElixirMvdWebsite.Finch},
       # Start a worker by calling: ElixirMvdWebsite.Worker.start_link(arg)

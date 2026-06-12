@@ -35,3 +35,5 @@ elixir_mvd_website-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# SQlite
+/elixir_mvd_website_dev.db*

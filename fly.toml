@@ -13,15 +13,20 @@ kill_signal = 'SIGTERM'
   release_command = '/app/bin/migrate'
 
 [env]
-  PHX_HOST = 'elixir-mvd-website.fly.dev'
+  PHX_HOST = 'elixir-montevideo.com'
   PORT = '8080'
+  DATABASE_PATH = '/data/elixir_mvd_website.db'
+
+[mounts]
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
   auto_stop_machines = 'stop'
   auto_start_machines = true
-  min_machines_running = 0
+  min_machines_running = 1
   processes = ['app']
 
   [http_service.concurrency]

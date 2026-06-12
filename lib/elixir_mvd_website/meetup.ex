@@ -109,6 +109,8 @@ defmodule ElixirMvdWebsite.Meetup do
 
   defp past_event_title(_, title), do: title
 
+  defp past_event_img("314768800", _), do: "/images/meetup-may-2026.png"
+  defp past_event_img("314037910", _), do: "/images/owu-unplugged.png"
   defp past_event_img("313600901", _), do: "/images/meetup-march-2026.png"
   defp past_event_img(_, img), do: img
 

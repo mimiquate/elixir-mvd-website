@@ -71,7 +71,8 @@ defmodule ElixirMvdWebsite.Meetup do
       speaker_role: nil,
       speaker_photo: speaker && get_in(speaker, ["photo", "highResUrl"]),
       speaker_avatar: nil,
-      event_photo: get_in(node, ["featuredEventPhoto", "highResUrl"]),
+      event_photo:
+        get_in(node, ["featuredEventPhoto", "highResUrl"]) || "/images/meetup-placeholder.webp",
       event_name: "Elixir Montevideo Meetup",
       hosted_by: host_name(node["eventHosts"]),
       date: format_date(node["dateTime"]),
